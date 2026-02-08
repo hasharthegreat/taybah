@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Taybah!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --soft-purple: #f3e5f5;
+            --vibrant-purple: #9c27b0;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+        }
+
+        /* Balloon Animation */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 15s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--vibrant-purple);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Slideshow Container */
+        .slideshow-container {
+            position: relative;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 8px solid white;
+            background: white;
+        }
+
+        .mySlides {
+            display: none;
+            position: relative;
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 133, 162, 0.8);
+            color: white;
+            padding: 10px;
+            font-weight: 600;
+        }
+
+        /* Button */
+        .btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: var(--vibrant-purple);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: var(--primary-pink);
+            box-shadow: 0 8px 20px rgba(255, 133, 162, 0.4);
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background: rgba(0,0,0,0.2);
+        }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container"></div>
+
+    <div class="hero">
+        <h1>Happy 13th Birthday Taybah! 🎉</h1>
+
+        <div class="slideshow-container">
+            <div class="mySlides fade">
+                <img src="picx.jpeg" alt="Taybah Photo 1">
+                <div class="caption">Many many happy returns of the day!</div>
+            </div>
+
+            <div class="mySlides fade">
+                <img src="pixy.jpeg">
+                <div class="caption">Wishing you a very very happy birthday</div>
+            </div>
+
+            
+        </div>
+
+        <a href="message.html" class="btn">Happy  Birthday</a>
+    </div>
+
+    <script>
+        // Create random balloons
+        const container = document.getElementById('balloon-container');
+        const colors = ['#ff85a2', '#ffb7b2', '#b2e2f2', '#d1b2ff', '#fff9aa'];
+        
+        for (let i = 0; i < 20; i++) {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDelay = Math.random() * 10 + 's';
+            balloon.style.width = Math.random() * 30 + 30 + 'px';
+            balloon.style.height = (parseFloat(balloon.style.width) * 1.4) + 'px';
+            container.appendChild(balloon);
+        }
+
+        // Slideshow Logic
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let slides = document.getElementsByClassName("mySlides");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slides[slideIndex-1].style.display = "block";  
+        }
+
+        // Auto change
+        setInterval(() => {
+            plusSlides(1);
+        }, 5000);
+    </script>
+</body>
+</html>

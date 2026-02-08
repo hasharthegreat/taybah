@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Taybah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .message-card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '🎂';
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #9c27b0;
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        .date {
+            color: #ff85a2;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .content {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #9c27b0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: #ff85a2;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 2px solid #ff85a2;
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall 3s infinite linear;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(500px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message-card">
+        <span class="date">February 9, 2026</span>
+        <h2>Dear Taybah,</h2>
+        
+        <div class="content">
+            <p>Happy Birthday ! You are such a wonderful girl—kind, smart, and full of positivity. Your smile brightens everyone’s day, and your caring nature makes everyone feel special. You truly have a heart of gold.</p>
+            <p>You are kind, talented, and so special. I hope your day is filled with as much joy, laughter, and cake as you can handle! May this year bring you closer to all your dreams.</p>
+            <p>Keep shining bright and being the amazing person you are. You deserve the world! 💖✨</p>
+        </div>
+
+        <div class="signature">
+            With love, <br>
+            Fajar Eman
+        </div>
+
+        <a href="index.html" class="back-btn">← Back to Main Page</a>
+    </div>
+
+    <script>
+        // Simple confetti shower
+        for(let i=0; i<30; i++) {
+            let confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.backgroundColor = ['#ff85a2','#9c27b0','#ffd1dc','#b2e2f2'][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.opacity = Math.random();
+            document.body.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
